@@ -62,7 +62,7 @@
     <sonar-plugin-api.version>9.17.0.587</sonar-plugin-api.version>
     <sonar-java.version>8.40.0.46617</sonar-java.version>
     
-    <sonar-orchestrator.version>6.4.4.4797</sonar-orchestrator.version>
+    <sonar-orchestrator.version>6.4.5.4956</sonar-orchestrator.version>
 
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
