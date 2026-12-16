@@ -1,3 +1,5 @@
+name: Java Build
+
 on:
   push:
     branches:
@@ -9,6 +11,13 @@ on:
   release:
     types:
       - published
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
