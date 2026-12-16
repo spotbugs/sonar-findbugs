@@ -1,0 +1,24 @@
+name: Cleanup Old Workflow Runs
+on:
+  schedule:
+    - cron: '0 0 1 * *' # Monthly at midnight UTC
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: Mattraks/delete-workflow-runs@93cc6b310f2e1f16ade2cf51be59f08a95475721 # v2
+        with:
+          keep_minimum_runs: 0
+          repository: ${{ github.repository }}
+          retain_days: 30
+          token: ${{ github.token }}
